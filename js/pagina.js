@@ -1,7 +1,8 @@
 // Interações das páginas: Discord, formulário de contato e exemplo de conversa do bot
 
-const sDiscord = '.chicolinguica123';
-const sEmail   = 'guzsysdev@gmail.com';
+const sDiscord   = '.chicolinguica123';
+const sDiscordId = '1358155054280081650';
+const sEmail     = 'guzsysdev@gmail.com';
 
 const aDemo = [
    { sPergunta: 'Qual o horário de atendimento?', sResposta: 'Atendemos de segunda a sexta, das 8h às 18h. Posso ajudar em mais alguma coisa?' },
@@ -9,7 +10,7 @@ const aDemo = [
    { sPergunta: 'Falar com uma pessoa',           sResposta: 'Certo, já avisei a equipe. Alguém continua a conversa por aqui em instantes.' },
 ];
 
-// Discord não tem link público de perfil por usuário: o botão copia o nome
+// O perfil do Discord só tem link pelo ID numérico; sem ele, o botão copia o nome
 function fMostrarDiscord(plCopiado){
    const sAviso = 'Discord: ' + sDiscord + (plCopiado ? ' (copiado)' : '');
    document.querySelectorAll('[data-aviso]').forEach((oEl) => {
@@ -20,7 +21,11 @@ function fMostrarDiscord(plCopiado){
    });
 }
 
-function fCopiarDiscord(){
+function fAcionarDiscord(){
+   if(sDiscordId){
+      window.open('https://discord.com/users/' + sDiscordId, '_blank', 'noopener');
+      return;
+   }
    if(!navigator.clipboard){
       fMostrarDiscord(false);
       return;
@@ -55,7 +60,7 @@ function fEscolherDemo(poBotao){
 }
 
 document.querySelectorAll('[data-discord]').forEach((oEl) => {
-   oEl.addEventListener('click', fCopiarDiscord);
+   oEl.addEventListener('click', fAcionarDiscord);
 });
 
 document.querySelectorAll('[data-contato]').forEach((oEl) => {

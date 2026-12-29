@@ -108,7 +108,7 @@ function fPontos(poCtx, pnW, pnH, pnT, pnPasso, pfCena){
          const nY = iJ * pnPasso;
          const nR = fnRuido(nX, nY, pnT);
          // Poeira de pontos no fundo; na galeria só à direita, longe do texto do topo
-         const lLugar = !lGal || (pnW > 760 && nX > pnW * 0.56 && nY > 110);
+         const lLugar = !lGal || (pnW > 760 && nX > Math.max(pnW * 0.56, fnIniGaleria(pnW) + pnW * 0.18) && nY > 110);
          if(nL < (lGal ? 0.12 : 0.018) && nR > 0.9 && lLugar && fnHash(iI + 7, iJ + 3) < (nR - 0.9) * 0.065){
             aNiv[3].push(nX, nY);
          }
@@ -123,6 +123,12 @@ function fPontos(poCtx, pnW, pnH, pnT, pnPasso, pfCena){
       }
    });
    poCtx.putImageData(oBuf.oImg, 0, 0);
+}
+
+// Onde a galeria começa a aparecer: depois do texto da chamada, que fica
+// na coluna central de 1360 px; em telas largas a coluna se afasta da borda
+function fnIniGaleria(pnW){
+   return Math.max(pnW * 0.38, Math.max(0, (pnW - 1360) / 2) + 1360 * 0.52);
 }
 
 // Galeria de arcos vista em perspectiva, avançando com o tempo
@@ -174,7 +180,8 @@ function fnGaleria(pnPx, pnPy, pnW, pnH, pnT){
    const nR2 = nX * nX + nY * nY;
    nL        = nL * (1 - fnSs(6, 14, nZ)) + 0.9 * fnSs(6, 14, nZ);
    nL       += 0.28 * Math.exp(-nR2 * 26);
-   return lPeq ? nL * (1 - fnSs(pnH * 0.4, pnH * 0.56, pnPy)) : nL * fnSs(pnW * 0.38, pnW * 0.62, pnPx);
+   const nIni = fnIniGaleria(pnW);
+   return lPeq ? nL * (1 - fnSs(pnH * 0.4, pnH * 0.56, pnPy)) : nL * fnSs(nIni, nIni + pnW * 0.24, pnPx);
 }
 
 // Celular aceso no escuro; é estática, desenhada uma vez só

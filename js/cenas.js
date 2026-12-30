@@ -215,10 +215,12 @@ function fMedusa(poCtx, pnW, pnH, pnT){
    const iCh    = 13;
    const oAtl   = foAtlasLetras(sLuz, poCtx.getTransform().a);
    const nPulso = 1 + 0.05 * Math.sin(pnT * 1.4);
-   const nCx    = pnW * 0.5;
-   const nCy    = pnH * 0.4;
-   // Em quadros estreitos (o do contato) a largura manda, para o sino não ser cortado nas bordas
-   const nU     = Math.min(pnH, pnW * 0.95);
+   // Quadro em pé (contato no celular): a largura manda, o desenho fica centrado e sem poeira,
+   // que ali formava manchas coladas no sino e parecia corte na borda
+   const lEmPe  = pnW < pnH;
+   const nU     = lEmPe ? pnW * 0.85 : Math.min(pnH, pnW * 0.95);
+   const nCx    = pnW * 0.5 + (lEmPe ? nU * 0.025 : 0);
+   const nCy    = lEmPe ? pnH * 0.5 - nU * 0.17 : pnH * 0.4;
    for(let iJ = 0; iJ * iCh < pnH; iJ++){
       for(let iI = 0; iI * iCw < pnW; iI++){
          const nPx    = iI * iCw;
@@ -252,6 +254,9 @@ function fMedusa(poCtx, pnW, pnH, pnT){
             const nV          = Math.min(0.999, nL + (fnHash(iI, iJ) - 0.5) * 0.16);
             poCtx.globalAlpha = 0.35 + 0.65 * Math.min(1, nL);
             poCtx.drawImage(oAtl.oCv, Math.max(0, Math.floor(nV * 8)) * oAtl.nW, 0, oAtl.nW, oAtl.nH, nPx, nPy, iCw, iCh);
+            continue;
+         }
+         if(lEmPe){
             continue;
          }
          const nR = fnRuido(nPx, nPy, pnT);

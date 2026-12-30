@@ -1,6 +1,8 @@
-# guz_LP
+# home
 
 Site pessoal de Gustavo Reis: sites, sistemas, aplicativos e bots.
+
+No ar em https://guzsysdev.github.io/home/ (GitHub Pages, branch `prod`).
 
 HTML, CSS e JavaScript puros, sem build. As ilustrações são desenhadas em canvas pelo `js/cenas.js` (não há imagens para baixar).
 
@@ -18,9 +20,10 @@ e abrir http://localhost:8000.
 |---|---|
 | `index.html` | página inicial |
 | `bots.html` | página do serviço de bots |
-| `css/estilo.css` | estilos |
+| `css/inicio.css` | estilos da página inicial |
+| `css/estilo.css` | estilos da página de bots |
 | `js/cenas.js` | ilustrações animadas (só desenham o que está na tela e param com a aba oculta ou com "reduzir movimento") |
-| `js/pagina.js` | Discord, formulário de contato e exemplo de conversa |
+| `js/pagina.js` | rolagem por seção, ajuste de cada seção à tela, Discord, formulário de contato e exemplo de conversa |
 | `assets/icones/` | ícones das tecnologias (Simple Icons, CC0; Firebird do Devicon, MIT) |
 
 ## Pendente

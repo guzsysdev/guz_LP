@@ -713,16 +713,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
       border-left: 0;
    }
 
+   /* Sem os grupos: as 12 tecnologias viram uma grade só, sempre com as linhas completas */
    .tec-grupos {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
    }
 
-   .tec-grupo {
-      grid-column: auto;
-   }
-
-   .tec {
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+   .tec-grupo, .tec {
+      display: contents;
    }
 
    .contato-arte {
@@ -745,6 +742,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (max-width: 640px) {
    .menu {
       display: none;
+   }
+
+   .indice {
+      grid-template-columns: 1fr;
+   }
+
+   .tec-grupos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
    }
 
    .icones {

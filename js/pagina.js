@@ -59,6 +59,141 @@ function fEscolherDemo(poBotao){
    oResposta.textContent = oItem.sResposta;
 }
 
+function fZoomPag(poPag, pnZoom){
+   [...poPag.children].forEach((oEl) => {
+      oEl.style.zoom = pnZoom === 1 ? '' : pnZoom;
+   });
+}
+
+// Repete porque com o zoom as linhas quebram de outro jeito e a altura não cai na proporção exata
+function fnMedirZoom(poPag){
+   const aFilhos = [...poPag.children];
+   const oEst    = getComputedStyle(poPag);
+   const nDisp   = window.innerHeight - 64 - parseFloat(oEst.paddingTop) - parseFloat(oEst.paddingBottom);
+   let nZoom     = 1;
+   for(let iVolta = 0; iVolta < 4; iVolta++){
+      const nAlt = aFilhos[aFilhos.length - 1].getBoundingClientRect().bottom - aFilhos[0].getBoundingClientRect().top;
+      if(nAlt <= nDisp + 1){
+         break;
+      }
+      nZoom = nZoom * nDisp / nAlt * 0.995;
+      fZoomPag(poPag, nZoom);
+   }
+   return nZoom;
+}
+
+// Cada seção tem a altura da tela. Quando o conteúdo não cabe, a escala inteira
+// diminui (zoom) em vez de apertar o layout, mantendo o desenho igual em qualquer tela.
+// Os quatro serviços usam a mesma escala, para o tamanho não mudar de um para outro
+function fEncaixar(){
+   const aPags   = [...document.querySelectorAll('.pagina')].filter((oPag) => oPag.children.length);
+   const aServ   = aPags.filter((oPag) => oPag.querySelector('.servico'));
+   const lLargo  = window.matchMedia('(min-width: 901px)').matches;
+   let nZoomServ = 1;
+   aPags.forEach((oPag) => {
+      fZoomPag(oPag, 1);
+   });
+   if(!lLargo){
+      return;
+   }
+   aPags.forEach((oPag) => {
+      const nZoom = fnMedirZoom(oPag);
+      if(aServ.includes(oPag)){
+         nZoomServ = Math.min(nZoomServ, nZoom);
+      }
+   });
+   aServ.forEach((oPag) => {
+      fZoomPag(oPag, nZoomServ);
+   });
+}
+
+let pEncaixe = 0;
+
+function fPedirEncaixe(){
+   cancelAnimationFrame(pEncaixe);
+   pEncaixe = requestAnimationFrame(fEncaixar);
+}
+
+const iBarra    = 64;
+const oLargo    = window.matchMedia('(min-width: 901px)');
+const oSemMovim = window.matchMedia('(prefers-reduced-motion: reduce)');
+let tTrava      = 0;
+let tIniPass    = 0;
+
+// Posições de rolagem em que cada seção fica inteira logo abaixo da barra fixa;
+// a última é o fim da página, para chegar ao rodapé
+function faParadas(){
+   const iMax = document.documentElement.scrollHeight - window.innerHeight;
+   const aPos = [...document.querySelectorAll('.heroi, .pagina')].map((oEl) => {
+      const nTopo = oEl.getBoundingClientRect().top + window.scrollY;
+      return Math.min(iMax, Math.max(0, Math.round(nTopo - (oEl.classList.contains('heroi') ? 0 : iBarra))));
+   });
+   aPos.push(iMax);
+   return aPos;
+}
+
+// Vai para a próxima parada na direção pedida; de uma posição intermediária
+// (barra de rolagem arrastada, link) vai para a mais próxima naquela direção
+function fPassar(piDir){
+   const aPos  = faParadas();
+   const nY    = window.scrollY;
+   const nAlvo = piDir > 0 ? aPos.find((n) => n > nY + 2) : aPos.slice().reverse().find((n) => n < nY - 2);
+   if(nAlvo === undefined){
+      return;
+   }
+   window.scrollTo({ top: nAlvo, behavior: oSemMovim.matches ? 'auto' : 'smooth' });
+}
+
+// Um giro da roda = uma seção. O touchpad manda dezenas de eventos por gesto
+// (e mais alguns de inércia): a trava se estende enquanto eles chegam, até um limite,
+// para um gesto não atravessar várias seções
+function fRoda(poEv){
+   if(!oLargo.matches || poEv.ctrlKey || Math.abs(poEv.deltaY) < Math.abs(poEv.deltaX)){
+      return;
+   }
+   if(poEv.target.closest('textarea')){
+      return;
+   }
+   poEv.preventDefault();
+   const tAgora = performance.now();
+   if(tAgora < tTrava){
+      tTrava = Math.max(tTrava, Math.min(tIniPass + 1400, tAgora + 220));
+      return;
+   }
+   if(Math.abs(poEv.deltaY) < 4){
+      return;
+   }
+   tIniPass = tAgora;
+   tTrava   = tAgora + 750;
+   fPassar(Math.sign(poEv.deltaY));
+}
+
+function fTecla(poEv){
+   const oAlvo = poEv.target;
+   if(!oLargo.matches || poEv.altKey || poEv.ctrlKey || poEv.metaKey){
+      return;
+   }
+   if(oAlvo.closest('input, textarea, select, button, [contenteditable]')){
+      return;
+   }
+   const lDesce = poEv.key === 'ArrowDown' || poEv.key === 'PageDown' || (poEv.key === ' ' && !poEv.shiftKey);
+   const lSobe  = poEv.key === 'ArrowUp' || poEv.key === 'PageUp' || (poEv.key === ' ' && poEv.shiftKey);
+   if(!lDesce && !lSobe){
+      return;
+   }
+   poEv.preventDefault();
+   fPassar(lDesce ? 1 : -1);
+}
+
+if(document.querySelector('.pagina')){
+   fEncaixar();
+   window.addEventListener('resize', fPedirEncaixe);
+   window.addEventListener('load', fPedirEncaixe);
+   document.fonts.ready.then(fPedirEncaixe);
+   window.addEventListener('wheel', fRoda, { passive: false });
+   window.addEventListener('keydown', fTecla);
+}
+
 document.querySelectorAll('[data-discord]').forEach((oEl) => {
    oEl.addEventListener('click', fAcionarDiscord);
 });

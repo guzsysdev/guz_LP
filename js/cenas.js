@@ -2,8 +2,9 @@
 // só cálculo no navegador. Cada cena devolve a luz (0 a 1) de cada ponto.
 
 const aBayer8 = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21];
-const sLuz    = '#CFE8EB';
-const aAneis  = [[0.4, 0.024, 0.75, 0.5], [0.52, 0.055, 1, 0.32], [0.72, 0.014, 0.8, 0.22], [0.92, 0.014, 0.65, 0.14]];
+// Luz branca, como na prancha Sinal: só a intensidade de cada ponto desenha a forma
+const sLuz    = '#F2F5F5';
+const aAneis  =[[0.4, 0.024, 0.75, 0.5], [0.52, 0.055, 1, 0.32], [0.72, 0.014, 0.8, 0.22], [0.92, 0.014, 0.65, 0.14]];
 const oAtlas  = {};
 
 function fnBayer(piI, piJ){
@@ -128,13 +129,15 @@ function fPontos(poCtx, pnW, pnH, pnT, pnPasso, pfCena){
 // Onde a galeria começa a aparecer: depois do texto da chamada, que fica
 // na coluna central de 1360 px; em telas largas a coluna se afasta da borda
 function fnIniGaleria(pnW){
-   return Math.max(pnW * 0.38, Math.max(0, (pnW - 1360) / 2) + 1360 * 0.52);
+   return Math.max(pnW * 0.36, Math.max(0, (pnW - 1360) / 2) + 1360 * 0.44);
 }
 
 // Galeria de arcos vista em perspectiva, avançando com o tempo
 function fnGaleria(pnPx, pnPy, pnW, pnH, pnT){
    const lPeq = pnW < 760;
-   const nX   = -(pnPx - pnW * (lPeq ? 0.5 : 0.63)) / pnH;
+   // No largo a galeria é esticada na horizontal para ocupar mais do topo
+   const nEst = lPeq ? 1 : 1.3;
+   const nX   = -(pnPx - pnW * (lPeq ? 0.5 : 0.66)) / (pnH * nEst);
    const nY   = (pnPy - pnH * (lPeq ? 0.3 : 0.47)) / pnH;
    const nR   = 0.62;
    const nF   = 0.46;
@@ -181,7 +184,7 @@ function fnGaleria(pnPx, pnPy, pnW, pnH, pnT){
    nL        = nL * (1 - fnSs(6, 14, nZ)) + 0.9 * fnSs(6, 14, nZ);
    nL       += 0.28 * Math.exp(-nR2 * 26);
    const nIni = fnIniGaleria(pnW);
-   return lPeq ? nL * (1 - fnSs(pnH * 0.4, pnH * 0.56, pnPy)) : nL * fnSs(nIni, nIni + pnW * 0.24, pnPx);
+   return lPeq ? nL * (1 - fnSs(pnH * 0.4, pnH * 0.56, pnPy)) : nL * fnSs(nIni, nIni + pnW * 0.2, pnPx);
 }
 
 // Celular aceso no escuro; é estática, desenhada uma vez só
@@ -276,7 +279,8 @@ function fMedusa(poCtx, pnW, pnH, pnT){
    const nPulso = 1 + 0.05 * Math.sin(pnT * 1.4);
    const nCx    = pnW * 0.5;
    const nCy    = pnH * 0.4;
-   const nU     = Math.min(pnH, pnW * 1.15);
+   // Em quadros estreitos (o do contato) a largura manda, para o sino não ser cortado nas bordas
+   const nU     = Math.min(pnH, pnW * 0.95);
    for(let iJ = 0; iJ * iCh < pnH; iJ++){
       for(let iI = 0; iI * iCw < pnW; iI++){
          const nPx    = iI * iCw;
@@ -395,8 +399,196 @@ function fCortina(poCtx, pnW, pnH, pnT){
    poCtx.globalAlpha = 1;
 }
 
+// Cena em pixels (como a galeria) desenhada com as letras da água-viva
+function fLetrasPx(poCtx, pnW, pnH, pnT, pfCampo, pnCorte){
+   const iCw  = 9;
+   const iCh  = 13;
+   const oAtl = foAtlasLetras(sLuz, poCtx.getTransform().a);
+   for(let iJ = 0; iJ * iCh < pnH; iJ++){
+      for(let iI = 0; iI * iCw < pnW; iI++){
+         const nPx = iI * iCw;
+         const nPy = iJ * iCh;
+         const nL  = pfCampo(nPx + iCw / 2, nPy + iCh / 2, pnW, pnH, pnT);
+         if(nL > pnCorte){
+            const nV          = Math.min(0.999, nL + (fnHash(iI, iJ) - 0.5) * 0.16);
+            poCtx.globalAlpha = 0.3 + 0.7 * Math.min(1, nL);
+            poCtx.drawImage(oAtl.oCv, Math.max(0, Math.floor(nV * 8)) * oAtl.nW, 0, oAtl.nW, oAtl.nH, nPx, nPy, iCw, iCh);
+         }
+      }
+   }
+   poCtx.globalAlpha = 1;
+}
+
+// Desenhos dos serviços: coordenadas centradas e na escala do quadro, sem ruído em volta
+function fLetrasU(poCtx, pnW, pnH, pnT, pfCampo){
+   const iCw  = 9;
+   const iCh  = 13;
+   const oAtl = foAtlasLetras(sLuz, poCtx.getTransform().a);
+   const nU   = Math.min(pnW, pnH * 1.3) * 0.82;
+   for(let iJ = 0; iJ * iCh < pnH; iJ++){
+      for(let iI = 0; iI * iCw < pnW; iI++){
+         const nPx = iI * iCw;
+         const nPy = iJ * iCh;
+         const nL  = pfCampo((nPx + iCw / 2 - pnW * 0.5) / nU, (nPy + iCh / 2 - pnH * 0.5) / nU, pnT);
+         if(nL > 0.1){
+            const nV          = Math.min(0.999, nL + (fnHash(iI, iJ) - 0.5) * 0.16);
+            poCtx.globalAlpha = 0.35 + 0.65 * Math.min(1, nL);
+            poCtx.drawImage(oAtl.oCv, Math.max(0, Math.floor(nV * 8)) * oAtl.nW, 0, oAtl.nW, oAtl.nH, nPx, nPy, iCw, iCh);
+         }
+      }
+   }
+   poCtx.globalAlpha = 1;
+}
+
+// Distância até um retângulo de cantos arredondados (negativa por dentro)
+function fnRet(pnX, pnY, pnBx, pnBy, pnR){
+   const nQx = Math.abs(pnX) - pnBx + pnR;
+   const nQy = Math.abs(pnY) - pnBy + pnR;
+   return Math.hypot(Math.max(nQx, 0), Math.max(nQy, 0)) + Math.min(Math.max(nQx, nQy), 0) - pnR;
+}
+
+function fnSeg(pnX, pnY, pnAx, pnAy, pnBx, pnBy){
+   const nDx = pnBx - pnAx;
+   const nDy = pnBy - pnAy;
+   const nK  = Math.max(0, Math.min(1, ((pnX - pnAx) * nDx + (pnY - pnAy) * nDy) / (nDx * nDx + nDy * nDy)));
+   return Math.hypot(pnX - pnAx - nK * nDx, pnY - pnAy - nK * nDy);
+}
+
+// Traço: 1 em cima da linha, caindo até 0 na espessura pedida
+function fnTraco(pnD, pnE){
+   return Math.max(0, 1 - Math.abs(pnD) / pnE);
+}
+
+// Bots: um balão digitando e outro respondendo
+function fnBots(pnX, pnY, pnT){
+   const nAx = -0.13;
+   const nAy = -0.11 + 0.012 * Math.sin(pnT * 0.9);
+   const nBx = 0.15;
+   const nBy = 0.17 + 0.012 * Math.sin(pnT * 0.9 + 1.6);
+   const nD1 = fnRet(pnX - nAx, pnY - nAy, 0.25, 0.12, 0.07);
+   const nD2 = fnRet(pnX - nBx, pnY - nBy, 0.22, 0.1, 0.06);
+   let nL    = Math.max(fnTraco(nD1, 0.028) * 0.9, fnTraco(nD2, 0.028) * 0.9);
+   nL        = Math.max(nL, fnTraco(fnSeg(pnX, pnY, nAx - 0.15, nAy + 0.11, nAx - 0.22, nAy + 0.2), 0.018) * 0.85);
+   nL        = Math.max(nL, fnTraco(fnSeg(pnX, pnY, nBx + 0.13, nBy + 0.09, nBx + 0.2, nBy + 0.18), 0.018) * 0.85);
+   if(nD1 < -0.02){
+      nL = Math.max(nL, 0.13 + 0.1 * fnSs(0.12, -0.12, pnY - nAy));
+      for(let iK = 0; iK < 3; iK++){
+         const nP = 0.35 + 0.65 * Math.max(0, Math.sin(pnT * 2.2 - iK * 0.9));
+         if(Math.hypot(pnX - nAx - (iK - 1) * 0.09, pnY - nAy) < 0.03){
+            nL = Math.max(nL, nP);
+         }
+      }
+   }
+   if(nD2 < -0.02){
+      nL = Math.max(nL, 0.12);
+      nL = Math.max(nL, fnTraco(fnSeg(pnX, pnY, nBx - 0.16, nBy - 0.035, nBx + 0.13, nBy - 0.035), 0.016) * 0.6);
+      nL = Math.max(nL, fnTraco(fnSeg(pnX, pnY, nBx - 0.16, nBy + 0.035, nBx + 0.05, nBy + 0.035), 0.016) * 0.6);
+   }
+   return nL;
+}
+
+// Aplicativos: celular levemente inclinado, lista rolando na tela
+function fnApps(pnX, pnY, pnT){
+   const nCos = Math.cos(-0.16);
+   const nSen = Math.sin(-0.16);
+   const nOy  = 0.012 * Math.sin(pnT * 0.8);
+   const nU   = pnX * nCos - (pnY - nOy) * nSen;
+   const nV   = pnX * nSen + (pnY - nOy) * nCos;
+   const nD   = fnRet(nU, nV, 0.16, 0.33, 0.05);
+   let nL     = fnTraco(nD, 0.028) * 0.95;
+   nL         = Math.max(nL, fnTraco(fnSeg(nU, nV, -0.04, -0.3, 0.04, -0.3), 0.012) * 0.8);
+   nL         = Math.max(nL, 0.24 * Math.exp(-Math.pow(pnX / 0.3, 2) - Math.pow((pnY - 0.43) / 0.03, 2)));
+   if(nD < -0.03 && nV > -0.27 && nV < 0.29){
+      nL       = Math.max(nL, 0.12);
+      const nS = fnFr((nV + 0.3 + pnT * 0.03) / 0.1);
+      if(nS > 0.2 && nS < 0.75){
+         if(Math.abs(nU + 0.09) < 0.03){
+            nL = Math.max(nL, 0.7);
+         } else if(nU > -0.04 && nU < 0.11 - 0.05 * (Math.floor((nV + pnT * 0.03) / 0.1) & 1)){
+            nL = Math.max(nL, nS < 0.45 ? 0.55 : 0.32);
+         }
+      }
+   }
+   return nL;
+}
+
+// Sites: janela de navegador com página e cursor passeando
+function fnSites(pnX, pnY, pnT){
+   const nD = fnRet(pnX, pnY, 0.4, 0.27, 0.03);
+   let nL   = fnTraco(nD, 0.026) * 0.9;
+   if(nD > 0.01){
+      return nL;
+   }
+   nL = Math.max(nL, 0.1, fnTraco(pnY + 0.2, 0.012) * 0.7);
+   for(let iK = 0; iK < 3; iK++){
+      if(Math.hypot(pnX + 0.36 - iK * 0.04, pnY + 0.235) < 0.013){
+         nL = Math.max(nL, 0.8);
+      }
+   }
+   nL = Math.max(nL, fnTraco(fnSeg(pnX, pnY, -0.18, -0.235, 0.24, -0.235), 0.012) * 0.38);
+   nL = Math.max(nL, fnTraco(fnSeg(pnX, pnY, -0.33, -0.11, 0.02, -0.11), 0.022) * 0.85);
+   nL = Math.max(nL, fnTraco(fnSeg(pnX, pnY, -0.33, -0.05, -0.02, -0.05), 0.012) * 0.45);
+   nL = Math.max(nL, fnTraco(fnSeg(pnX, pnY, -0.33, -0.015, -0.08, -0.015), 0.012) * 0.45);
+   if(fnRet(pnX + 0.27, pnY - 0.06, 0.06, 0.025, 0.012) < 0){
+      nL = Math.max(nL, 0.6 + 0.3 * Math.sin(pnT * 1.5));
+   }
+   if(fnRet(pnX - 0.2, pnY + 0.05, 0.14, 0.11, 0.015) < 0){
+      nL = Math.max(nL, 0.18 + 0.32 * fnSs(0.4, 1, Math.sin(pnX * 18 + pnY * 18 - pnT * 1.2)));
+   }
+   for(let iK = 0; iK < 3; iK++){
+      nL = Math.max(nL, fnTraco(fnRet(pnX + 0.26 - iK * 0.26, pnY - 0.19, 0.1, 0.045, 0.012), 0.012) * 0.5);
+   }
+   const nDx = pnX - (0.05 + 0.18 * Math.sin(pnT * 0.35));
+   const nDy = pnY - (0.07 + 0.07 * Math.sin(pnT * 0.6));
+   if(nDx > 0 && nDy > 0 && nDy < 0.07 && nDx < nDy * 0.62){
+      nL = 1;
+   }
+   return nL;
+}
+
+// Sistemas: pontos em volta de um centro, ligados, com sinais correndo pelas ligações
+function fnRede(pnX, pnY, pnT){
+   const iN  = 7;
+   const aP  = [[0, 0]];
+   const aLi = [];
+   for(let iK = 0; iK < iN; iK++){
+      const nA = iK * 2 * Math.PI / iN + pnT * 0.04;
+      const nR = 0.3 * (1 + 0.14 * Math.sin(iK * 1.7));
+      aP.push([Math.cos(nA) * nR * 1.25, Math.sin(nA) * nR]);
+   }
+   for(let iK = 1; iK <= iN; iK++){
+      aLi.push([0, iK]);
+      aLi.push([iK, iK % iN + 1]);
+      if(iK % 2){
+         aLi.push([iK, (iK + 2) % iN + 1]);
+      }
+   }
+   let nL = 0;
+   aLi.forEach((aE, iIdx) => {
+      const aA = aP[aE[0]];
+      const aB = aP[aE[1]];
+      const nF = fnFr(pnT * 0.12 + fnHash(iIdx, 2));
+      nL       = Math.max(nL, fnTraco(fnSeg(pnX, pnY, aA[0], aA[1], aB[0], aB[1]), 0.016) * 0.45);
+      if(Math.hypot(pnX - aA[0] - (aB[0] - aA[0]) * nF, pnY - aA[1] - (aB[1] - aA[1]) * nF) < 0.022){
+         nL = 1;
+      }
+   });
+   aP.forEach((aPt, iK) => {
+      const nD = Math.hypot(pnX - aPt[0], pnY - aPt[1]) - (iK ? 0.035 : 0.055);
+      nL       = Math.max(nL, fnTraco(nD, 0.02) * 0.95);
+      if(nD < -0.014){
+         nL = Math.max(nL, 0.3 + (iK ? 0 : 0.2 * Math.sin(pnT * 1.4)));
+      }
+   });
+   return nL;
+}
+
 const oCenas = {
-   galeria: (poCtx, pnW, pnH, pnT) => fPontos(poCtx, pnW, pnH, pnT, 5, fnGaleria),
+   galeria: (poCtx, pnW, pnH, pnT) => fLetrasPx(poCtx, pnW, pnH, pnT, fnGaleria, 0.12),
+   bots:    (poCtx, pnW, pnH, pnT) => fLetrasU(poCtx, pnW, pnH, pnT, fnBots),
+   apps:    (poCtx, pnW, pnH, pnT) => fLetrasU(poCtx, pnW, pnH, pnT, fnApps),
+   sites:   (poCtx, pnW, pnH, pnT) => fLetrasU(poCtx, pnW, pnH, pnT, fnSites),
+   rede:    (poCtx, pnW, pnH, pnT) => fLetrasU(poCtx, pnW, pnH, pnT, fnRede),
    tela:    (poCtx, pnW, pnH, pnT) => fPontos(poCtx, pnW, pnH, pnT, 4, fnTela),
    orbita:  (poCtx, pnW, pnH, pnT) => fPontos(poCtx, pnW, pnH, pnT, 4, fnOrbita),
    medusa:  fMedusa,

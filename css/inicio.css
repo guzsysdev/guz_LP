@@ -1,0 +1,788 @@
+/* Página inicial: barra fixa, topo com a galeria, serviços em blocos de cards,
+   etapas, especialidades e contato com a água-viva */
+
+:root {
+   --fundo: #0B0D0E;
+   --painel: #111415;
+   --elevado: #171B1C;
+   --linha: #2A3033;
+   --linha-forte: #4A5256;
+   --texto: #F2F5F5;
+   --suave: #B4BBBD;
+   --apagado: #8A9396;
+   --destaque: #F2F5F5;
+   --destaque-forte: #FFFFFF;
+   --largura: 1152px;
+   --mono: 'Geist Mono', ui-monospace, monospace;
+}
+
+* {
+   box-sizing: border-box;
+}
+
+/* Cada seção é uma página da altura da tela (menos a barra fixa), com o conteúdo
+   centralizado. A passagem de uma para outra é feita no pagina.js: o snap do CSS
+   segurava a roda do mouse e deixava a rolagem travada */
+html {
+   scroll-behavior: smooth;
+   scroll-padding-top: 64px;
+}
+
+.pagina {
+   min-height: calc(100vh - 64px);
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+}
+
+body {
+   margin: 0;
+   overflow-x: hidden;
+   background: var(--fundo);
+   color: var(--texto);
+   font: 400 15px/1.6 'Geist', system-ui, sans-serif;
+   -webkit-font-smoothing: antialiased;
+}
+
+a {
+   color: inherit;
+   text-decoration: none;
+}
+
+button {
+   font: inherit;
+   color: inherit;
+   background: none;
+   border: 0;
+   padding: 0;
+   cursor: pointer;
+}
+
+h1, h2, h3, p {
+   margin: 0;
+}
+
+ul, ol {
+   margin: 0;
+   padding: 0;
+   list-style: none;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+   outline: 2px solid var(--destaque);
+   outline-offset: 3px;
+}
+
+.rotulo {
+   font: 400 11px/1.4 var(--mono);
+   text-transform: uppercase;
+   letter-spacing: 0.08em;
+   color: var(--apagado);
+}
+
+.suave {
+   color: var(--suave);
+}
+
+/* Barra fixa */
+.barra {
+   position: fixed;
+   inset: 0 0 auto;
+   z-index: 10;
+   background: var(--fundo);
+   border-bottom: 0.5px solid var(--linha);
+}
+
+.barra-linha {
+   max-width: var(--largura);
+   height: 64px;
+   margin: 0 auto;
+   padding: 0 32px;
+   display: flex;
+   align-items: center;
+   gap: 24px;
+}
+
+.marca {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   font-weight: 500;
+}
+
+.marca-g {
+   display: grid;
+   place-items: center;
+   width: 28px;
+   height: 28px;
+   border: 0.5px solid var(--linha-forte);
+   border-radius: 8px;
+   font-family: var(--mono);
+   color: var(--destaque);
+}
+
+.menu {
+   margin-left: auto;
+   display: flex;
+   gap: 4px;
+}
+
+.menu a {
+   padding: 8px 12px;
+   font-size: 14px;
+   color: var(--suave);
+   transition: color .16s;
+}
+
+.menu a:hover {
+   color: var(--texto);
+}
+
+.icones {
+   display: flex;
+   gap: 2px;
+}
+
+.icone {
+   display: grid;
+   place-items: center;
+   width: 40px;
+   height: 40px;
+   border-radius: 8px;
+   color: var(--suave);
+   transition: color .16s, background .16s;
+}
+
+.icone:hover {
+   color: var(--texto);
+   background: var(--elevado);
+}
+
+/* Topo: a galeria ocupa a largura toda, o texto fica na coluna da página */
+.heroi {
+   position: relative;
+   overflow: hidden;
+   min-height: 100vh;
+   display: flex;
+   align-items: center;
+   padding: 128px max(32px, calc((100% - var(--largura)) / 2 + 32px)) 96px;
+   border-bottom: 0.5px solid var(--linha);
+}
+
+.heroi-texto {
+   position: relative;
+   display: flex;
+   flex-direction: column;
+   gap: 24px;
+}
+
+.heroi h1 {
+   font-size: clamp(36px, 4.6vw, 60px);
+   line-height: 1.05;
+   font-weight: 400;
+   letter-spacing: -0.035em;
+   max-width: 12ch;
+}
+
+.brilho {
+   background: linear-gradient(90deg, var(--suave) 0%, var(--destaque-forte) 50%, var(--suave) 100%);
+   background-size: 200% 100%;
+   -webkit-background-clip: text;
+   background-clip: text;
+   color: transparent;
+   animation: brilho 6s linear infinite;
+}
+
+@keyframes brilho {
+   to {
+      background-position: -200% 0;
+   }
+}
+
+.heroi-sub {
+   max-width: 460px;
+   color: var(--suave);
+   font-size: 17px;
+}
+
+.acoes {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 12px;
+}
+
+.botao {
+   display: inline-flex;
+   align-items: center;
+   min-height: 44px;
+   padding: 0 20px;
+   border-radius: 8px;
+   border: 0.5px solid var(--linha-forte);
+   font-size: 14px;
+   font-weight: 500;
+   transition: background .16s, transform .1s;
+}
+
+.botao:hover {
+   background: var(--elevado);
+}
+
+.botao:active {
+   transform: scale(0.98);
+}
+
+.botao--cheio {
+   background: var(--destaque);
+   border-color: var(--destaque);
+   color: #071012;
+}
+
+.botao--cheio:hover {
+   background: var(--destaque-forte);
+}
+
+.cena {
+   display: block;
+   width: 100%;
+   min-width: 0;
+}
+
+/* O canvas guarda a largura do último desenho; sem isso as colunas só crescem e a página vaza no celular */
+.secao-topo > *, .servico > *, .mini > *, .lista > *, .etapas > *, .contato > *, .rodape-cols > * {
+   min-width: 0;
+}
+
+.cena--fundo {
+   position: absolute;
+   inset: 0;
+   height: 100%;
+}
+
+.link-seta {
+   font-size: 14px;
+   color: var(--destaque);
+}
+
+.link-seta span {
+   display: inline-block;
+   transition: transform .16s;
+}
+
+.link-seta:hover span {
+   transform: translateX(4px);
+}
+
+/* Seções */
+.miolo {
+   max-width: var(--largura);
+   margin: 0 auto;
+   padding: 0 32px;
+}
+
+.secao {
+   padding: 32px 0;
+   border-top: 0.5px solid var(--linha);
+}
+
+.secao:first-child {
+   border-top: 0;
+}
+
+.secao h2 {
+   font-size: clamp(28px, 3vw, 40px);
+   line-height: 1.12;
+   font-weight: 500;
+   letter-spacing: -0.03em;
+   max-width: 520px;
+}
+
+.secao-topo {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 80px;
+   align-items: end;
+}
+
+.secao-topo h2 {
+   margin-top: 16px;
+}
+
+.secao-topo > p {
+   max-width: 420px;
+   color: var(--suave);
+   line-height: 1.65;
+}
+
+.secao-titulo {
+   margin: 16px 0 40px;
+}
+
+/* Índice dos serviços: leva a cada página de serviço */
+.indice {
+   display: grid;
+   grid-template-columns: repeat(4, minmax(0, 1fr));
+   gap: 16px;
+   margin-top: 56px;
+}
+
+.indice a {
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+   height: 100%;
+   padding: 28px 24px;
+   transition: border-color .16s, background .16s;
+}
+
+.indice a:hover {
+   background: var(--elevado);
+   border-color: var(--linha-forte);
+}
+
+.indice b {
+   font: 500 13px var(--mono);
+   color: var(--destaque);
+}
+
+.indice strong {
+   font-size: 26px;
+   font-weight: 500;
+   letter-spacing: -0.025em;
+}
+
+.indice span {
+   flex: 1 1 auto;
+   font-size: 14px;
+   color: var(--suave);
+}
+
+.indice em {
+   font-style: normal;
+   font-size: 14px;
+   color: var(--destaque);
+}
+
+.card {
+   position: relative;
+   padding: 24px;
+   background: var(--painel);
+   border: 0.5px solid var(--linha);
+   border-radius: 14px;
+}
+
+.card > .rotulo {
+   margin-bottom: 16px;
+}
+
+/* Cada serviço é um bloco de duas colunas; os blocos alternam o lado da imagem */
+.servico {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 16px;
+}
+
+.servico-col {
+   display: flex;
+   flex-direction: column;
+   gap: 16px;
+}
+
+.servico-nome {
+   margin-bottom: 10px;
+   font-size: 32px;
+   line-height: 1.1;
+   font-weight: 500;
+   letter-spacing: -0.025em;
+}
+
+.arte-legenda .link-seta {
+   display: inline-block;
+   margin-top: 10px;
+}
+
+.chips {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+   margin-top: 18px;
+}
+
+.chips li {
+   padding: 6px 12px;
+   border: 0.5px solid var(--linha-forte);
+   border-radius: 999px;
+   font-size: 13px;
+   color: var(--suave);
+}
+
+.chips .chip-mais {
+   border-style: dashed;
+   color: var(--apagado);
+}
+
+.lista {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   column-gap: 20px;
+}
+
+.lista li {
+   display: flex;
+   gap: 10px;
+   padding: 9px 0;
+   border-top: 0.5px solid var(--linha);
+   font-size: 14px;
+   color: var(--suave);
+}
+
+.lista li::before {
+   content: '+';
+   color: var(--destaque);
+}
+
+.fecho {
+   margin-top: 16px;
+   font-size: 15px;
+}
+
+.fecho span {
+   color: var(--apagado);
+}
+
+.card--arte {
+   flex: 1 1 auto;
+   display: flex;
+   flex-direction: column;
+   padding: 0;
+   overflow: hidden;
+}
+
+/* Base 0: a arte só ocupa a sobra da coluna; com base auto o tamanho do próprio
+   canvas (em pixels físicos) empurraria o bloco para além da tela */
+.cena--servico {
+   flex: 1 1 0;
+   min-height: 360px;
+}
+
+.arte-legenda {
+   padding: 20px 24px 24px;
+   border-top: 0.5px solid var(--linha);
+}
+
+.arte-legenda .rotulo {
+   margin-bottom: 8px;
+}
+
+.grande {
+   font-size: 22px;
+   line-height: 1.2;
+   letter-spacing: -0.02em;
+}
+
+.mini {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 16px;
+}
+
+.mini .rotulo {
+   margin-bottom: 12px;
+}
+
+/* Como eu trabalho */
+.card--largo {
+   padding: 32px;
+}
+
+.card--largo + .card--largo {
+   margin-top: 16px;
+}
+
+.card--largo > .rotulo {
+   margin-bottom: 28px;
+}
+
+.etapas {
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+}
+
+.etapas li {
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+   padding: 8px 28px;
+   border-left: 0.5px solid var(--linha);
+}
+
+.etapas li:first-child {
+   padding-left: 0;
+   border-left: 0;
+}
+
+.etapas b {
+   font: 500 13px var(--mono);
+   color: var(--destaque);
+}
+
+.etapas strong {
+   font-size: 22px;
+   font-weight: 500;
+   letter-spacing: -0.02em;
+}
+
+.etapas span {
+   font-size: 14px;
+   color: var(--suave);
+}
+
+/* Especialidades em quadrados, agrupadas por área: cada grupo ocupa tantas
+   colunas quantos itens tem, e as duas linhas de 6 fecham sem sobra */
+.tec-grupos {
+   display: grid;
+   grid-template-columns: repeat(6, minmax(0, 1fr));
+   gap: 10px;
+}
+
+.tec-grupo {
+   grid-column: span var(--itens);
+}
+
+.tec {
+   display: grid;
+   grid-template-columns: repeat(var(--itens), minmax(0, 1fr));
+   gap: 10px;
+}
+
+.tec li {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 10px;
+   padding: 16px 8px;
+   background: var(--fundo);
+   border: 0.5px solid var(--linha);
+   border-radius: 12px;
+   font-size: 14px;
+   color: var(--suave);
+   text-align: center;
+}
+
+/* Contato: água-viva à esquerda, formulário à direita, no mesmo card */
+.contato {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   background: var(--painel);
+   border: 0.5px solid var(--linha-forte);
+   border-radius: 14px;
+   overflow: hidden;
+}
+
+/* A água-viva preenche a coluna sem que o tamanho do canvas empurre a altura do card */
+.contato-arte {
+   position: relative;
+   min-height: 560px;
+}
+
+.cena--contato {
+   position: absolute;
+   inset: 0;
+   height: 100%;
+}
+
+.formulario {
+   display: flex;
+   flex-direction: column;
+   gap: 18px;
+   padding: 48px 44px;
+}
+
+.formulario h2 {
+   font-size: 36px;
+}
+
+.formulario .suave {
+   margin-bottom: 8px;
+}
+
+.campo {
+   display: grid;
+   gap: 6px;
+}
+
+.campo label {
+   font-size: 13px;
+   color: var(--suave);
+}
+
+.campo input, .campo textarea {
+   width: 100%;
+   padding: 11px 13px;
+   background: var(--elevado);
+   border: 0.5px solid var(--linha-forte);
+   border-radius: 8px;
+   color: var(--texto);
+   font: inherit;
+   resize: vertical;
+}
+
+.campo input::placeholder, .campo textarea::placeholder {
+   color: var(--apagado);
+   opacity: 1;
+}
+
+.aviso {
+   font-size: 13px;
+   color: var(--destaque);
+}
+
+.aviso:empty {
+   display: none;
+}
+
+/* Rodapé */
+.rodape {
+   max-width: var(--largura);
+   margin: 0 auto;
+   padding: 48px 32px 40px;
+   border-top: 0.5px solid var(--linha);
+}
+
+.rodape-cols {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 32px;
+}
+
+.rodape-cols div {
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+   gap: 10px;
+   font-size: 14px;
+   color: var(--suave);
+}
+
+.rodape-cols .rotulo {
+   margin-bottom: 4px;
+}
+
+.rodape-cols a:hover, .rodape-cols button:hover {
+   color: var(--texto);
+}
+
+.rodape-fim {
+   margin-top: 64px;
+   font-size: 13px;
+   color: var(--apagado);
+}
+
+/* Entrada suave do texto do topo */
+.sobe {
+   animation: sobe .9s cubic-bezier(.2, 0, 0, 1) both;
+}
+
+@keyframes sobe {
+   from {
+      opacity: 0;
+      transform: translateY(12px);
+      filter: blur(6px);
+   }
+}
+
+/* No celular o texto do serviço vem sempre antes da imagem, mesmo nos blocos invertidos */
+@media (max-width: 900px) {
+   .secao-topo, .servico, .contato {
+      grid-template-columns: 1fr;
+   }
+
+   .secao-topo {
+      gap: 20px;
+   }
+
+   .servico--inverso .servico-col:first-child {
+      order: 2;
+   }
+
+   .etapas {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 28px;
+   }
+
+   .etapas li:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+   }
+
+   .tec-grupos {
+      grid-template-columns: minmax(0, 1fr);
+   }
+
+   .tec-grupo {
+      grid-column: auto;
+   }
+
+   .tec {
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+   }
+
+   .contato-arte {
+      min-height: 380px;
+   }
+
+   .pagina {
+      min-height: 0;
+   }
+
+   .secao {
+      padding: 64px 0;
+   }
+
+   .indice {
+      grid-template-columns: 1fr 1fr;
+   }
+}
+
+@media (max-width: 640px) {
+   .menu {
+      display: none;
+   }
+
+   .icones {
+      margin-left: auto;
+   }
+
+   .barra-linha, .miolo, .rodape {
+      padding-left: 20px;
+      padding-right: 20px;
+   }
+
+   /* No celular a galeria fica na metade de cima; o texto desce para não ficar por cima dela */
+   .heroi {
+      align-items: flex-end;
+      padding: 0 20px 56px;
+   }
+
+   .lista, .mini, .rodape-cols, .etapas {
+      grid-template-columns: 1fr;
+   }
+
+   .etapas li {
+      padding: 0;
+      border-left: 0;
+   }
+
+   .formulario {
+      padding: 32px 24px;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .sobe, .brilho {
+      animation: none;
+   }
+
+   html {
+      scroll-behavior: auto;
+   }
+}

@@ -8,8 +8,8 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/inicio.css">
 </head>
 <body>
 <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -18,21 +18,28 @@
 <symbol id="ic-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
 </svg>
 
-<section id="topo" class="topo">
-<canvas class="cena" data-cena="galeria" role="img" aria-label="Galeria de arcos em perspectiva, desenhada com pontos de luz"></canvas>
-<header class="cabecalho">
-<a class="nome" href="#topo">Gustavo Reis</a>
-<nav class="menu" aria-label="Seções"><a href="#servicos">Serviços</a><a href="#como-trabalho">Como eu trabalho</a><a href="#contato">Contato</a></nav>
+<header class="barra">
+<div class="barra-linha">
+<a class="marca" href="#topo"><span class="marca-g">g</span>Gustavo Reis</a>
+<nav class="menu" aria-label="Seções">
+<a href="#servicos">Serviços</a>
+<a href="#trabalho">Como eu trabalho</a>
+<a href="#contato">Contato</a>
+</nav>
 <div class="icones">
-<a class="icone" href="mailto:guzsysdev@gmail.com" target="_blank" rel="noopener" aria-label="E-mail" title="E-mail"><svg width="21" height="21" aria-hidden="true"><use href="#ic-email"/></svg></a>
-<button class="icone" type="button" data-discord aria-label="Discord (abre em nova guia)" title="Discord"><svg width="21" height="21" aria-hidden="true"><use href="#ic-discord"/></svg></button>
-<a class="icone" href="https://github.com/guzsysdev" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg width="21" height="21" aria-hidden="true"><use href="#ic-github"/></svg></a>
-<span class="aviso-topo" data-aviso aria-live="polite"></span>
+<a class="icone" href="mailto:guzsysdev@gmail.com" target="_blank" rel="noopener" aria-label="E-mail" title="E-mail"><svg width="18" height="18" aria-hidden="true"><use href="#ic-email"/></svg></a>
+<button class="icone" type="button" data-discord aria-label="Discord (abre em nova guia)" title="Discord"><svg width="18" height="18" aria-hidden="true"><use href="#ic-discord"/></svg></button>
+<a class="icone" href="https://github.com/guzsysdev" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg width="18" height="18" aria-hidden="true"><use href="#ic-github"/></svg></a>
+</div>
 </div>
 </header>
-<div class="chamada">
-<h1>Do desenho ao produto no ar</h1>
-<p>Criação e desenvolvimento de bots, aplicativos, sites e sistemas completos.</p>
+
+<section id="topo" class="heroi">
+<canvas class="cena cena--fundo" data-cena="galeria" aria-hidden="true"></canvas>
+<div class="heroi-texto sobe">
+<p class="rotulo">Brasil · projetos sob medida</p>
+<h1>Do desenho ao produto <span class="brilho">no ar</span></h1>
+<p class="heroi-sub">Criação e desenvolvimento de bots, aplicativos, sites e sistemas completos.</p>
 <div class="acoes">
 <a class="botao botao--cheio" href="#contato">Falar sobre um projeto</a>
 <a class="botao" href="#servicos">Ver serviços</a>
@@ -40,79 +47,280 @@
 </div>
 </section>
 
-<main>
-<section id="servicos" class="envolve servicos">
-<h2 class="titulo-secao">Serviços</h2>
+<main class="miolo">
 
-<article class="servico servico--largo">
-<canvas class="cena" data-cena="medusa" style="height: 580px" role="img" aria-label="Água-viva desenhada com caracteres de texto"></canvas>
-<div class="legenda"><h3><a href="bots.html">Bots</a></h3><p>Bots para Discord, Telegram, WhatsApp, Instagram, Messenger, Slack, Teams e Google Chat. Atendem clientes, enviam avisos e organizam comunidades a qualquer hora.</p></div>
-</article>
-
-<div class="par">
-<article class="servico servico--estreito">
-<canvas class="cena" data-cena="tela" style="height: 620px" role="img" aria-label="Celular aceso no escuro, iluminando o chão"></canvas>
-<div><h3>Aplicativos</h3><p>Apps para Android e iOS, publicados nas lojas. Como o de pedidos para representantes comerciais, que funciona sem internet e sincroniza com o ERP da empresa quando o sinal volta.</p></div>
-</article>
-<article class="servico servico--estreito">
-<canvas class="cena" data-cena="lua" style="height: 620px" role="img" aria-label="Lua sobre o mar em linhas de varredura"></canvas>
-<div><h3>Sites</h3><p>Páginas que explicam o produto, para quem ele é e como falar com a equipe, com contato e políticas de privacidade e de cookies em dia.</p></div>
-</article>
+<section id="servicos" class="secao pagina">
+<div class="secao-topo">
+<div>
+<p class="rotulo">Serviços</p>
+<h2>Processo simples, entrega completa</h2>
 </div>
-
-<article class="servico servico--largo">
-<canvas class="cena" data-cena="orbita" style="height: 520px" role="img" aria-label="Esfera com anéis em órbita, desenhada com pontos"></canvas>
-<div class="legenda"><h3>Sistemas</h3><p>Sistemas sob medida para quem ainda controla tudo no papel. Numa assistência técnica, a relação do motorista virou registro na ordem de serviço: o que saiu, o que voltou, por quem e quando.</p></div>
-</article>
-</section>
-
-<section id="especialidades" class="envolve especialidades">
-<div class="legenda"><h2 class="titulo-secao">Especialidades</h2><p>Linguagens, ferramentas e bancos de dados que uso no dia a dia.</p></div>
-<ul class="grade-tec">
-<li><img src="assets/icones/javascript.svg" alt="" width="40" height="40">JavaScript</li>
-<li><img src="assets/icones/nodejs.svg" alt="" width="40" height="40">Node.js</li>
-<li><img src="assets/icones/react.svg" alt="" width="40" height="40">React</li>
-<li><img src="assets/icones/react.svg" alt="" width="40" height="40">React Native</li>
-<li><img src="assets/icones/php.svg" alt="" width="40" height="40">PHP</li>
-<li><img src="assets/icones/python.svg" alt="" width="40" height="40">Python</li>
-<li><img src="assets/icones/html.svg" alt="" width="40" height="40">HTML</li>
-<li><img src="assets/icones/css.svg" alt="" width="40" height="40">CSS</li>
-<li><img src="assets/icones/sql.svg" alt="" width="40" height="40">SQL</li>
-<li><img src="assets/icones/firebird.svg" alt="" width="40" height="40">Firebird</li>
-<li><img src="assets/icones/sqlite.svg" alt="" width="40" height="40">SQLite</li>
+<p>Bots, aplicativos, sites e sistemas. Cada um com desenho próprio, código próprio e acompanhamento depois da entrega.</p>
+</div>
+<ul class="indice">
+<li><a class="card" href="#bots"><b>01</b><strong>Bots</strong><span>Atendimento funcionando a qualquer hora, onde o seu público já está.</span><em>Ver Bots →</em></a></li>
+<li><a class="card" href="#aplicativos"><b>02</b><strong>Aplicativos</strong><span>Android e iOS, publicados nas lojas e funcionando sem internet.</span><em>Ver Aplicativos →</em></a></li>
+<li><a class="card" href="#sites"><b>03</b><strong>Sites</strong><span>Do cartão de visita ao site completo, rápido no celular.</span><em>Ver Sites →</em></a></li>
+<li><a class="card" href="#sistemas"><b>04</b><strong>Sistemas</strong><span>Sob medida, tirando o controle do papel e falando com o que você já usa.</span><em>Ver Sistemas →</em></a></li>
 </ul>
 </section>
 
-<section id="como-trabalho" class="envolve como">
-<h2 class="titulo-secao">Como eu trabalho</h2>
-<ol class="etapas">
-<li><div class="numero">01</div><h3>Conversa</h3><p>Entendo o que você precisa e como é feito hoje, antes de pensar em qualquer tela.</p></li>
-<li><div class="numero">02</div><h3>Desenho</h3><p>As telas e o caminho de quem vai usar vêm primeiro, para você ver e ajustar antes do código.</p></li>
-<li><div class="numero">03</div><h3>Construção</h3><p>Faço tudo: app, site, servidor e banco de dados, mostrando o andamento a cada etapa.</p></li>
-<li><div class="numero">04</div><h3>No ar, e depois</h3><p>Publico nas lojas ou no servidor e sigo cuidando: correções, atualizações e melhorias.</p></li>
-</ol>
+<section id="bots" class="secao pagina">
+<article class="servico">
+<div class="servico-col">
+<div class="card">
+<p class="rotulo">01 · Serviço</p>
+<h3 class="servico-nome">Bots</h3>
+<p class="suave">Atendimento, avisos e comunidades funcionando sozinhos, nas plataformas onde o seu público já está.</p>
+<ul class="chips">
+<li>Discord</li>
+<li>Telegram</li>
+<li>WhatsApp</li>
+<li>Instagram</li>
+<li>Messenger</li>
+<li>Slack</li>
+<li>Twitch</li>
+<li>Chat no site</li>
+<li class="chip-mais">e outras</li>
+</ul>
+</div>
+<div class="card">
+<p class="rotulo">Tudo o que um bot pode fazer</p>
+<ul class="lista">
+<li>Atendimento e respostas automáticas</li>
+<li>Vendas, pedidos e pagamentos</li>
+<li>Agendamentos e lembretes</li>
+<li>Avisos, campanhas e notificações</li>
+<li>Moderação e gestão de comunidades</li>
+<li>Inteligência artificial nas conversas</li>
+<li>Integração com sistemas, planilhas e APIs</li>
+<li>Relatórios e painel de controle</li>
+</ul>
+<p class="fecho">Se hoje alguém faz à mão, um bot pode fazer. <span>E o que mais o seu projeto precisar.</span></p>
+</div>
+</div>
+<div class="servico-col">
+<div class="card card--arte">
+<canvas class="cena cena--servico" data-cena="bots" role="img" aria-label="Dois balões de conversa desenhados com caracteres, um digitando e outro respondendo"></canvas>
+<div class="arte-legenda"><p class="rotulo">Bots</p><p class="grande">Seu atendimento funcionando a qualquer hora</p><a class="link-seta" href="bots.html">Ver a página de Bots <span>→</span></a></div>
+</div>
+<div class="mini">
+<div class="card"><p class="rotulo">Hospedagem</p><p>Servidor próprio ou nuvem</p></div>
+<div class="card"><p class="rotulo">Controle</p><p>Comandos e painel de configuração</p></div>
+</div>
+</div>
+</article>
 </section>
 
-<section id="contato" class="envolve contato">
-<div class="caixa-contato">
+<section id="aplicativos" class="secao pagina">
+<article class="servico servico--inverso">
+<div class="servico-col">
+<div class="card card--arte">
+<canvas class="cena cena--servico" data-cena="apps" role="img" aria-label="Celular desenhado com caracteres, com uma lista rolando na tela"></canvas>
+<div class="arte-legenda"><p class="rotulo">Aplicativos</p><p class="grande">No bolso do seu cliente</p></div>
+</div>
+<div class="mini">
+<div class="card"><p class="rotulo">Publicação</p><p>Google Play · App Store</p></div>
+<div class="card"><p class="rotulo">Atualizações</p><p>Correções sem nova versão na loja</p></div>
+</div>
+</div>
+<div class="servico-col">
+<div class="card">
+<p class="rotulo">02 · Serviço</p>
+<h3 class="servico-nome">Aplicativos</h3>
+<p class="suave">Apps para Android e iOS, publicados nas lojas, que continuam funcionando mesmo sem internet.</p>
+<ul class="chips">
+<li>Android</li>
+<li>iOS</li>
+<li>Google Play</li>
+<li>App Store</li>
+<li class="chip-mais">Web</li>
+</ul>
+</div>
+<div class="card">
+<p class="rotulo">Do simples ao completo</p>
+<ul class="lista">
+<li>Catálogo, pedidos e vendas</li>
+<li>Funciona sem internet e sincroniza depois</li>
+<li>Login, perfis e permissões</li>
+<li>Notificações</li>
+<li>Câmera, GPS, mapas e leitura de código</li>
+<li>Pagamentos dentro do app</li>
+<li>Integração com o seu sistema e APIs</li>
+<li>Publicação e manutenção nas lojas</li>
+</ul>
+<p class="fecho">Da ideia ao app publicado, com tudo no meio. <span>E o que mais o seu projeto precisar.</span></p>
+</div>
+</div>
+</article>
+</section>
+
+<section id="sites" class="secao pagina">
+<article class="servico">
+<div class="servico-col">
+<div class="card">
+<p class="rotulo">03 · Serviço</p>
+<h3 class="servico-nome">Sites</h3>
+<p class="suave">Páginas que apresentam o seu produto, trazem contato e carregam rápido no celular.</p>
+<ul class="chips">
+<li>Landing page</li>
+<li>Institucional</li>
+<li>Portfólio</li>
+<li>Página de produto</li>
+<li class="chip-mais">e outros</li>
+</ul>
+</div>
+<div class="card">
+<p class="rotulo">Do cartão de visita ao site completo</p>
+<ul class="lista">
+<li>Landing pages e sites institucionais</li>
+<li>Lojas virtuais e catálogos</li>
+<li>Área do cliente com login</li>
+<li>Blog e painel para editar o conteúdo</li>
+<li>Formulários e integrações</li>
+<li>Privacidade e cookies em dia</li>
+<li>Busca do Google e desempenho</li>
+<li>Domínio, hospedagem e e-mail</li>
+</ul>
+<p class="fecho">Do primeiro rascunho ao site no ar e mantido. <span>E o que mais o seu projeto precisar.</span></p>
+</div>
+</div>
+<div class="servico-col">
+<div class="card card--arte">
+<canvas class="cena cena--servico" data-cena="sites" role="img" aria-label="Janela de navegador desenhada com caracteres, com uma página e o cursor passeando"></canvas>
+<div class="arte-legenda"><p class="rotulo">Sites</p><p class="grande">Seu produto apresentado do jeito certo</p></div>
+</div>
+<div class="mini">
+<div class="card"><p class="rotulo">Domínio</p><p>Configuração completa</p></div>
+<div class="card"><p class="rotulo">Hospedagem</p><p>Estável e com HTTPS</p></div>
+</div>
+</div>
+</article>
+</section>
+
+<section id="sistemas" class="secao pagina">
+<article class="servico servico--inverso">
+<div class="servico-col">
+<div class="card card--arte">
+<canvas class="cena cena--servico" data-cena="rede" role="img" aria-label="Rede de pontos ligados desenhada com caracteres, com sinais correndo entre eles"></canvas>
+<div class="arte-legenda"><p class="rotulo">Sistemas</p><p class="grande">O controle sai do papel</p></div>
+</div>
+<div class="mini">
+<div class="card"><p class="rotulo">Banco de dados</p><p>Firebird · SQLite · SQL</p></div>
+<div class="card"><p class="rotulo">Acesso</p><p>Web e aplicativo</p></div>
+</div>
+</div>
+<div class="servico-col">
+<div class="card">
+<p class="rotulo">04 · Serviço</p>
+<h3 class="servico-nome">Sistemas</h3>
+<p class="suave">Sistemas sob medida que tiram o controle do papel e conversam com o que você já usa.</p>
+<ul class="chips">
+<li>ERP</li>
+<li>Planilhas</li>
+<li>Firebird</li>
+<li>SQLite</li>
+<li>APIs</li>
+<li>Aplicativos</li>
+<li class="chip-mais">e outros</li>
+</ul>
+</div>
+<div class="card">
+<p class="rotulo">Sob medida, de ponta a ponta</p>
+<ul class="lista">
+<li>Pedidos, estoque e financeiro</li>
+<li>Clientes, fornecedores e contratos</li>
+<li>Relatórios e painéis de indicadores</li>
+<li>Rotinas automáticas</li>
+<li>Acesso por perfil e histórico de alterações</li>
+<li>Integração com ERP, bancos e APIs</li>
+<li>Migração de planilhas e sistemas antigos</li>
+<li>Web, desktop e aplicativo</li>
+</ul>
+<p class="fecho">Se o seu processo existe, dá para virar sistema. <span>E o que mais o seu projeto precisar.</span></p>
+</div>
+</div>
+</article>
+</section>
+
+<section id="trabalho" class="secao pagina">
+<p class="rotulo">Como eu trabalho</p>
+<h2 class="secao-titulo">Do primeiro esboço ao produto funcionando</h2>
+<div class="card card--largo">
+<p class="rotulo">Etapas</p>
+<ol class="etapas">
+<li><b>01</b><strong>Conversa</strong><span>Entendo o problema, o público e o que precisa existir.</span></li>
+<li><b>02</b><strong>Desenho</strong><span>Telas e fluxo aprovados antes de qualquer código.</span></li>
+<li><b>03</b><strong>Construção</strong><span>Desenvolvimento com versões para você testar no caminho.</span></li>
+<li><b>04</b><strong>No ar, e depois</strong><span>Publicação, ajustes e acompanhamento.</span></li>
+</ol>
+</div>
+<div class="card card--largo">
+<p class="rotulo">Especialidades</p>
+<div class="tec-grupos">
+<div class="tec-grupo" style="--itens: 3">
+<ul class="tec">
+<li><img src="assets/icones/html.svg" alt="" width="26" height="26">HTML</li>
+<li><img src="assets/icones/css.svg" alt="" width="26" height="26">CSS</li>
+<li><img src="assets/icones/javascript.svg" alt="" width="26" height="26">JavaScript</li>
+</ul>
+</div>
+<div class="tec-grupo" style="--itens: 3">
+<ul class="tec">
+<li><img src="assets/icones/nodejs.svg" alt="" width="26" height="26">Node.js</li>
+<li><img src="assets/icones/php.svg" alt="" width="26" height="26">PHP</li>
+<li><img src="assets/icones/python.svg" alt="" width="26" height="26">Python</li>
+</ul>
+</div>
+<div class="tec-grupo" style="--itens: 2">
+<ul class="tec">
+<li><img src="assets/icones/react.svg" alt="" width="26" height="26">React</li>
+<li><img src="assets/icones/react.svg" alt="" width="26" height="26">React Native</li>
+</ul>
+</div>
+<div class="tec-grupo" style="--itens: 4">
+<ul class="tec">
+<li><img src="assets/icones/sql.svg" alt="" width="26" height="26">SQL</li>
+<li><img src="assets/icones/firebird.svg" alt="" width="26" height="26">Firebird</li>
+<li><img src="assets/icones/sqlite.svg" alt="" width="26" height="26">SQLite</li>
+<li><img src="assets/icones/linux.svg" alt="" width="26" height="26">Linux</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contato" class="secao pagina">
+<div class="contato">
+<div class="contato-arte">
+<canvas class="cena cena--contato" data-cena="medusa" role="img" aria-label="Água-viva desenhada com caracteres de texto"></canvas>
+</div>
 <form class="formulario" data-contato>
-<h2 class="titulo-secao">Vamos conversar sobre o seu projeto</h2>
-<p class="sub">Conte mais sobre o que você precisa.</p>
+<p class="rotulo">Contato</p>
+<h2>Vamos conversar sobre o seu projeto</h2>
+<p class="suave">Conte mais sobre o que você precisa.</p>
 <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="voce@email.com"></div>
 <div class="campo"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="4" required placeholder="Descreva o projeto ou a necessidade"></textarea></div>
+<div class="acoes">
 <button class="botao botao--cheio" type="submit">Enviar mensagem</button>
 <button class="botao" type="button" data-discord data-discord-rotulo>Falar pelo Discord</button>
-</form>
-<div class="arte-contato"><canvas class="cena" data-cena="cortina" role="img" aria-label="Linhas de luz caindo e se espalhando pelo chão"></canvas></div>
 </div>
-<footer class="rodape">
-<a class="icone" href="mailto:guzsysdev@gmail.com" target="_blank" rel="noopener" aria-label="E-mail" title="E-mail"><svg width="22" height="22" aria-hidden="true"><use href="#ic-email"/></svg></a>
-<button class="icone" type="button" data-discord aria-label="Discord (abre em nova guia)" title="Discord"><svg width="22" height="22" aria-hidden="true"><use href="#ic-discord"/></svg></button>
-<a class="icone" href="https://github.com/guzsysdev" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg width="22" height="22" aria-hidden="true"><use href="#ic-github"/></svg></a>
+<a class="link-seta" href="mailto:guzsysdev@gmail.com" target="_blank" rel="noopener">ou escreva para guzsysdev@gmail.com <span>→</span></a>
 <span class="aviso" data-aviso aria-live="polite"></span>
-</footer>
+</form>
+</div>
 </section>
+
 </main>
+
+<footer class="rodape">
+<div class="rodape-cols">
+<div><p class="rotulo">Página</p><a href="#servicos">Serviços</a><a href="#trabalho">Como eu trabalho</a><a href="#contato">Contato</a></div>
+<div><p class="rotulo">Serviços</p><a href="bots.html">Bots</a><span>Aplicativos</span><span>Sites</span><span>Sistemas</span></div>
+<div><p class="rotulo">Contato</p><a href="mailto:guzsysdev@gmail.com" target="_blank" rel="noopener">E-mail</a><button type="button" data-discord>Discord</button><a href="https://github.com/guzsysdev" target="_blank" rel="noopener">GitHub</a></div>
+</div>
+<p class="rodape-fim">Gustavo Reis | © 2026</p>
+</footer>
 
 <script src="js/cenas.js" defer></script>
 <script src="js/pagina.js" defer></script>

@@ -2,9 +2,10 @@
 // só cálculo no navegador. Cada cena devolve a luz (0 a 1) de cada ponto.
 
 const aBayer8 = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21];
-// Luz branca, como na prancha Sinal: só a intensidade de cada ponto desenha a forma
-const sLuz    = '#F2F5F5';
-const aAneis  =[[0.4, 0.024, 0.75, 0.5], [0.52, 0.055, 1, 0.32], [0.72, 0.014, 0.8, 0.22], [0.92, 0.014, 0.65, 0.14]];
+// Luz clara levemente azulada, só nos desenhos (o resto da página é branco):
+// a intensidade de cada ponto desenha a forma
+const sLuz    = '#CFE8EB';
+const aAneis  = [[0.4, 0.024, 0.75, 0.5], [0.52, 0.055, 1, 0.32], [0.72, 0.014, 0.8, 0.22], [0.92, 0.014, 0.65, 0.14]];
 const oAtlas  = {};
 
 function fnBayer(piI, piJ){
@@ -96,7 +97,6 @@ function fPontos(poCtx, pnW, pnH, pnT, pnPasso, pfCena){
    const iNx   = Math.ceil(pnW / pnPasso);
    const iNy   = Math.ceil(pnH / pnPasso);
    const nLado = pnPasso * 0.52;
-   const lGal  = pfCena === fnGaleria;
    const aNiv  = [[], [], [], []];
    for(let iJ = 0; iJ < iNy; iJ++){
       for(let iI = 0; iI < iNx; iI++){
@@ -108,9 +108,8 @@ function fPontos(poCtx, pnW, pnH, pnT, pnPasso, pfCena){
          const nX = iI * pnPasso;
          const nY = iJ * pnPasso;
          const nR = fnRuido(nX, nY, pnT);
-         // Poeira de pontos no fundo; na galeria só à direita, longe do texto do topo
-         const lLugar = !lGal || (pnW > 760 && nX > Math.max(pnW * 0.56, fnIniGaleria(pnW) + pnW * 0.18) && nY > 110);
-         if(nL < (lGal ? 0.12 : 0.018) && nR > 0.9 && lLugar && fnHash(iI + 7, iJ + 3) < (nR - 0.9) * 0.065){
+         // Poeira de pontos no fundo
+         if(nL < 0.018 && nR > 0.9 && fnHash(iI + 7, iJ + 3) < (nR - 0.9) * 0.065){
             aNiv[3].push(nX, nY);
          }
       }
@@ -124,67 +123,6 @@ function fPontos(poCtx, pnW, pnH, pnT, pnPasso, pfCena){
       }
    });
    poCtx.putImageData(oBuf.oImg, 0, 0);
-}
-
-// Onde a galeria começa a aparecer: depois do texto da chamada, que fica
-// na coluna central de 1360 px; em telas largas a coluna se afasta da borda
-function fnIniGaleria(pnW){
-   return Math.max(pnW * 0.36, Math.max(0, (pnW - 1360) / 2) + 1360 * 0.44);
-}
-
-// Galeria de arcos vista em perspectiva, avançando com o tempo
-function fnGaleria(pnPx, pnPy, pnW, pnH, pnT){
-   const lPeq = pnW < 760;
-   // No largo a galeria é esticada na horizontal para ocupar mais do topo
-   const nEst = lPeq ? 1 : 1.3;
-   const nX   = -(pnPx - pnW * (lPeq ? 0.5 : 0.66)) / (pnH * nEst);
-   const nY   = (pnPy - pnH * (lPeq ? 0.3 : 0.47)) / pnH;
-   const nR   = 0.62;
-   const nF   = 0.46;
-   const nAlt = 0.42;
-   let nZ     = nR / Math.max(1e-4, Math.abs(nX));
-   let iTipo  = nX < 0 ? 1 : 2;
-   if(nY > 0){
-      const nZf = nF / nY;
-      if(nZf < nZ){
-         nZ    = nZf;
-         iTipo = 3;
-      }
-   } else if(nZ * nY < -nAlt){
-      const nA = nX * nX + nY * nY;
-      const nB = 2 * nY * nAlt;
-      const nQ = nAlt * nAlt - nR * nR;
-      nZ       = (-nB + Math.sqrt(Math.max(0, nB * nB - 4 * nA * nQ))) / (2 * nA);
-      iTipo    = 4;
-   }
-   const nZt  = nZ + pnT * 0.16;
-   const nXm  = nZ * nX;
-   const nYm  = nZ * nY;
-   const nVao = 0.95;
-   const nP   = fnFr(nZt / nVao);
-   let nL     = 0.04;
-   if(iTipo === 1){
-      const nQ = (nP - 0.3) / 0.7;
-      if(nQ > 0){
-         const nTopo = -0.16 - 0.36 * Math.sqrt(Math.max(0, 1 - (2 * nQ - 1) * (2 * nQ - 1)));
-         nL          = nYm > nTopo && nYm < 0.36 ? (Math.abs(nQ - 0.5) < 0.025 ? 0.12 : 0.97) : 0.13;
-      } else {
-         nL = nP > 0.25 ? 0.5 : 0.07 + 0.1 * (Math.sin(nP * 90) > 0.3 ? 1 : 0);
-      }
-   } else if(iTipo === 3){
-      const nQ = fnFr((nZt + (nXm + nR) * 0.45) / nVao);
-      nL       = nQ > 0.34 && nQ < 0.96 ? 0.62 - (nXm + nR) * 0.3 : 0.07;
-   } else if(iTipo === 2){
-      const nQ = fnFr((nZt + 2 * nR * 0.45) / nVao);
-      nL       = nP < 0.2 ? 0.16 : nQ > 0.34 && nQ < 0.96 && nYm > 0.02 ? 0.34 : 0.06;
-   } else {
-      nL = nP < 0.12 ? 0.34 * fnSs(nR, -nR, nXm) + 0.06 : 0.05 + 0.1 * fnSs(nR, -nR, nXm);
-   }
-   const nR2 = nX * nX + nY * nY;
-   nL        = nL * (1 - fnSs(6, 14, nZ)) + 0.9 * fnSs(6, 14, nZ);
-   nL       += 0.28 * Math.exp(-nR2 * 26);
-   const nIni = fnIniGaleria(pnW);
-   return lPeq ? nL * (1 - fnSs(pnH * 0.4, pnH * 0.56, pnPy)) : nL * fnSs(nIni, nIni + pnW * 0.2, pnPx);
 }
 
 // Celular aceso no escuro; é estática, desenhada uma vez só
@@ -399,7 +337,7 @@ function fCortina(poCtx, pnW, pnH, pnT){
    poCtx.globalAlpha = 1;
 }
 
-// Cena em pixels (como a galeria) desenhada com as letras da água-viva
+// Cena em pixels desenhada com as letras da água-viva
 function fLetrasPx(poCtx, pnW, pnH, pnT, pfCampo, pnCorte){
    const iCw  = 9;
    const iCh  = 13;
@@ -584,7 +522,6 @@ function fnRede(pnX, pnY, pnT){
 }
 
 const oCenas = {
-   galeria: (poCtx, pnW, pnH, pnT) => fLetrasPx(poCtx, pnW, pnH, pnT, fnGaleria, 0.12),
    bots:    (poCtx, pnW, pnH, pnT) => fLetrasU(poCtx, pnW, pnH, pnT, fnBots),
    apps:    (poCtx, pnW, pnH, pnT) => fLetrasU(poCtx, pnW, pnH, pnT, fnApps),
    sites:   (poCtx, pnW, pnH, pnT) => fLetrasU(poCtx, pnW, pnH, pnT, fnSites),

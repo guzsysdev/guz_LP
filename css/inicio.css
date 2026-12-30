@@ -1,4 +1,4 @@
-/* Página inicial: barra fixa, topo com a galeria, serviços em blocos de cards,
+/* Página inicial: barra fixa, topo só com texto, serviços em blocos de cards,
    etapas, especialidades e contato com a água-viva */
 
 :root {
@@ -158,13 +158,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
    background: var(--elevado);
 }
 
-/* Topo: a galeria ocupa a largura toda, o texto fica na coluna da página */
+/* Topo: só o texto, centralizado na tela */
 .heroi {
    position: relative;
    overflow: hidden;
    min-height: 100vh;
    display: flex;
    align-items: center;
+   justify-content: center;
+   text-align: center;
    padding: 128px max(32px, calc((100% - var(--largura)) / 2 + 32px)) 96px;
    border-bottom: 0.5px solid var(--linha);
 }
@@ -173,7 +175,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
    position: relative;
    display: flex;
    flex-direction: column;
+   align-items: center;
    gap: 24px;
+}
+
+.heroi .acoes {
+   justify-content: center;
 }
 
 .heroi h1 {
@@ -181,7 +188,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
    line-height: 1.05;
    font-weight: 400;
    letter-spacing: -0.035em;
-   max-width: 12ch;
 }
 
 .brilho {
@@ -200,7 +206,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .heroi-sub {
-   max-width: 460px;
    color: var(--suave);
    font-size: 17px;
 }
@@ -250,12 +255,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* O canvas guarda a largura do último desenho; sem isso as colunas só crescem e a página vaza no celular */
 .secao-topo > *, .servico > *, .mini > *, .lista > *, .etapas > *, .contato > *, .rodape-cols > * {
    min-width: 0;
-}
-
-.cena--fundo {
-   position: absolute;
-   inset: 0;
-   height: 100%;
 }
 
 .link-seta {
@@ -757,10 +756,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
       padding-right: 20px;
    }
 
-   /* No celular a galeria fica na metade de cima; o texto desce para não ficar por cima dela */
    .heroi {
-      align-items: flex-end;
-      padding: 0 20px 56px;
+      padding: 112px 20px 56px;
    }
 
    .lista, .mini, .rodape-cols, .etapas {

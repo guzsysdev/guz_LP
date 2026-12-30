@@ -1,6 +1,6 @@
 # guz_LP
 
-Site pessoal de Gustavo Reis: bots, aplicativos, sites e sistemas.
+Site pessoal de Gustavo Reis: sites, sistemas, aplicativos e bots.
 
 HTML, CSS e JavaScript puros, sem build. As ilustrações são desenhadas em canvas pelo `js/cenas.js` (não há imagens para baixar).
 
@@ -26,5 +26,5 @@ e abrir http://localhost:8000.
 ## Pendente
 
 - Formulário de contato: hoje abre o e-mail da pessoa já preenchido. Para enviar direto, depende da hospedagem (ex.: Netlify Forms) ou de um serviço de formulários.
-- Páginas de Aplicativos, Sites e Sistemas.
+- Páginas de Sites, Sistemas e Aplicativos.
 - Versão em inglês.

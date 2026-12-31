@@ -31,4 +31,3 @@ e abrir http://localhost:8000.
 
 - Formulário de contato: hoje abre o e-mail da pessoa já preenchido. Para enviar direto, depende da hospedagem (ex.: Netlify Forms) ou de um serviço de formulários.
 - Páginas de Sites, Sistemas e Aplicativos.
-- Versão em inglês.

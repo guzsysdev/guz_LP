@@ -4,20 +4,37 @@ const sDiscord   = '.chicolinguica123';
 const sDiscordId = '1358155054280081650';
 const sEmail     = 'guzsysdev@gmail.com';
 
-const aDemo = [
-   { sPergunta: 'Qual o horário de atendimento?', sResposta: 'Atendemos de segunda a sexta, das 8h às 18h. Posso ajudar em mais alguma coisa?' },
-   { sPergunta: 'Quero acompanhar meu pedido',    sResposta: 'Claro. Me informe o número do pedido e eu consulto o status agora.' },
-   { sPergunta: 'Falar com uma pessoa',           sResposta: 'Certo, já avisei a equipe. Alguém continua a conversa por aqui em instantes.' },
-];
+// As páginas em inglês ficam em en/ e usam os mesmos scripts; o idioma vem do lang do html
+const lIngles = document.documentElement.lang.startsWith('en');
+
+const oTextos = lIngles ? {
+   sCopiado: 'copied',
+   sAssunto: 'Contact from the website',
+   sRespPara: 'Reply to: ',
+   aDemo: [
+      { sPergunta: 'What are your opening hours?', sResposta: 'We are open Monday to Friday, 8 am to 6 pm. Anything else I can help with?' },
+      { sPergunta: 'I want to track my order',     sResposta: 'Sure. Send me the order number and I will check the status right now.' },
+      { sPergunta: 'Talk to a person',             sResposta: 'Okay, I have let the team know. Someone will pick up the conversation here shortly.' },
+   ],
+} : {
+   sCopiado: 'copiado',
+   sAssunto: 'Contato pelo site',
+   sRespPara: 'Responder para: ',
+   aDemo: [
+      { sPergunta: 'Qual o horário de atendimento?', sResposta: 'Atendemos de segunda a sexta, das 8h às 18h. Posso ajudar em mais alguma coisa?' },
+      { sPergunta: 'Quero acompanhar meu pedido',    sResposta: 'Claro. Me informe o número do pedido e eu consulto o status agora.' },
+      { sPergunta: 'Falar com uma pessoa',           sResposta: 'Certo, já avisei a equipe. Alguém continua a conversa por aqui em instantes.' },
+   ],
+};
 
 // O perfil do Discord só tem link pelo ID numérico; sem ele, o botão copia o nome
 function fMostrarDiscord(plCopiado){
-   const sAviso = 'Discord: ' + sDiscord + (plCopiado ? ' (copiado)' : '');
+   const sAviso = 'Discord: ' + sDiscord + (plCopiado ? ' (' + oTextos.sCopiado + ')' : '');
    document.querySelectorAll('[data-aviso]').forEach((oEl) => {
       oEl.textContent = sAviso;
    });
    document.querySelectorAll('[data-discord-rotulo]').forEach((oEl) => {
-      oEl.textContent = sDiscord + (plCopiado ? ' copiado' : '');
+      oEl.textContent = sDiscord + (plCopiado ? ' ' + oTextos.sCopiado : '');
    });
 }
 
@@ -39,14 +56,13 @@ function fEnviarContato(poEvento){
    const oForm     = poEvento.currentTarget;
    const sRemet    = oForm.elements.email.value.trim();
    const sMensagem = oForm.elements.mensagem.value.trim();
-   const sAssunto  = 'Contato pelo site';
-   const sCorpo    = sMensagem + '\n\nResponder para: ' + sRemet;
-   window.location.href = 'mailto:' + sEmail + '?subject=' + encodeURIComponent(sAssunto) + '&body=' + encodeURIComponent(sCorpo);
+   const sCorpo    = sMensagem + '\n\n' + oTextos.sRespPara + sRemet;
+   window.location.href = 'mailto:' + sEmail + '?subject=' + encodeURIComponent(oTextos.sAssunto) + '&body=' + encodeURIComponent(sCorpo);
 }
 
 function fEscolherDemo(poBotao){
    const iIdx      = Number(poBotao.dataset.demoMsg);
-   const oItem     = aDemo[iIdx];
+   const oItem     = oTextos.aDemo[iIdx];
    const oPergunta = document.querySelector('[data-demo-pergunta]');
    const oResposta = document.querySelector('[data-demo-resposta]');
    if(!oItem || !oPergunta || !oResposta){

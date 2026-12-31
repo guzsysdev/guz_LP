@@ -153,6 +153,27 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
    transition: color .16s, background .16s;
 }
 
+/* Troca de idioma: o atual aceso, o outro apagado e clicável */
+.idiomas {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   padding: 0 10px;
+   font-size: 12px;
+   font-weight: 500;
+   letter-spacing: .04em;
+   color: var(--apagado);
+}
+
+.idiomas a {
+   padding: 8px 2px;
+   transition: color .16s;
+}
+
+.idiomas a:hover, .idiomas [aria-current] {
+   color: var(--texto);
+}
+
 .icone:hover {
    color: var(--texto);
    background: var(--elevado);

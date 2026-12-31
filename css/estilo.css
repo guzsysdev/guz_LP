@@ -478,6 +478,28 @@ p {
    padding: 10px 0;
 }
 
+.cab-links {
+   display: flex;
+   align-items: center;
+   gap: 24px;
+}
+
+/* Troca de idioma: o atual aceso, o outro apagado e clicável */
+.idiomas {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   color: var(--apagado);
+}
+
+.idiomas a {
+   color: var(--apagado);
+}
+
+.idiomas a:hover, .idiomas [aria-current] {
+   color: var(--texto);
+}
+
 .cab-servico .nome {
    font-weight: 500;
 }
